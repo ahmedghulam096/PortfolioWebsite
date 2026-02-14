@@ -1,16 +1,16 @@
 /* ===== Variables ===== */
 :root {
-  --bg-dark: #0a0a0f;
-  --bg-card: rgba(18, 18, 28, 0.6);
-  --bg-card-hover: rgba(28, 28, 42, 0.7);
-  --text: #e8e8f0;
-  --text-muted: #9898b0;
+  --bg-dark: #16161f;
+  --bg-card: rgba(28, 28, 40, 0.75);
+  --bg-card-hover: rgba(36, 36, 52, 0.85);
+  --text: #eaeaf2;
+  --text-muted: #8e8ea8;
   --accent: #6366f1;
   --accent-light: #818cf8;
-  --accent-glow: rgba(99, 102, 241, 0.4);
+  --accent-glow: rgba(99, 102, 241, 0.35);
   --accent-purple: #a855f7;
-  --border: rgba(255, 255, 255, 0.08);
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   --radius: 16px;
   --radius-sm: 10px;
   --font: 'Outfit', sans-serif;
@@ -43,8 +43,8 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
   background-size: 48px 48px;
   pointer-events: none;
   z-index: 0;
@@ -55,9 +55,9 @@ body::after {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.12), transparent),
-    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(168, 85, 247, 0.06), transparent),
-    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(99, 102, 241, 0.05), transparent);
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.1), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(168, 85, 247, 0.05), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(99, 102, 241, 0.04), transparent);
   pointer-events: none;
   z-index: 0;
 }
@@ -115,10 +115,12 @@ a:hover {
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1rem 0;
-  background: rgba(10, 10, 15, 0.7);
-  backdrop-filter: blur(12px);
+  padding: 0.75rem 0;
+  background: rgba(22, 22, 31, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
   transition: var(--transition);
 }
 
@@ -129,30 +131,54 @@ a:hover {
 }
 
 .nav-logo {
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
-  font-size: 1.5rem;
   color: var(--text);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.nav-logo-name {
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .nav-logo:hover {
   color: var(--accent-light);
 }
 
+.nav-logo:hover .nav-logo-name {
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .nav-links {
   display: flex;
   list-style: none;
-  gap: 2rem;
+  gap: 0.25rem;
 }
 
 .nav-links a {
+  display: block;
   color: var(--text-muted);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
 }
 
 .nav-links a:hover {
-  color: var(--text);
+  color: var(--accent-light);
+  background: rgba(99, 102, 241, 0.12);
 }
 
 .nav-toggle {
@@ -522,6 +548,62 @@ a:hover {
   color: var(--accent);
 }
 
+/* Featured project card with image */
+.project-card-featured {
+  padding: 0;
+  overflow: hidden;
+  grid-column: 1 / -1;
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.project-card-featured .project-card-image-wrap {
+  position: relative;
+  min-height: 220px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.project-card-featured .project-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.project-card-featured .project-card-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-featured .project-tagline {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.project-card-featured .project-skills {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--accent-light);
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .project-card-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card-featured .project-card-image-wrap {
+    min-height: 200px;
+  }
+}
+
 /* ===== Education Timeline ===== */
 .timeline {
   position: relative;
@@ -553,7 +635,7 @@ a:hover {
   height: 18px;
   background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px var(--bg-dark), 0 0 20px var(--accent-glow);
+  box-shadow: 0 0 0 4px var(--bg-dark), 0 0 16px var(--accent-glow);
 }
 
 .timeline-content h3 {
@@ -680,7 +762,7 @@ a:hover {
   padding: 1.5rem;
   text-align: center;
   border-top: 1px solid var(--border);
-  background: rgba(10, 10, 15, 0.8);
+  background: rgba(22, 22, 31, 0.9);
 }
 
 .footer p {

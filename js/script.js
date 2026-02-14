@@ -83,9 +83,9 @@
   window.addEventListener('scroll', function () {
     const scroll = window.scrollY;
     if (scroll > 80) {
-      header.style.background = 'rgba(10, 10, 15, 0.9)';
+      header.style.background = 'rgba(22, 22, 31, 0.95)';
     } else {
-      header.style.background = 'rgba(10, 10, 15, 0.7)';
+      header.style.background = 'rgba(22, 22, 31, 0.85)';
     }
     lastScroll = scroll;
   });
